@@ -1,18 +1,14 @@
-/*
- * Islamic Calendar PWA - Service Worker
- * নতুন আপডেট প্রকাশ করলে শুধু CACHE_VERSION পরিবর্তন করলেই পুরোনো cache মুছে নতুন cache তৈরি হবে।
- */
-const CACHE_VERSION = "bd-islamic-calendar-v1.0.1";
+const CACHE_VERSION = "bd-islamic-calendar-v1.0.2";
 const APP_CACHE = `${CACHE_VERSION}-app`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const APP_SHELL = [
   "./",
-  "./Rmd.html",
+  "./index.html",
   "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", event => {
@@ -43,10 +39,8 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle same-origin GET requests. Weather/API calls remain live.
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // HTML pages: network-first so published updates are fetched when online.
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -59,7 +53,7 @@ self.addEventListener("fetch", event => {
       } catch (error) {
         return (
           await caches.match(request) ||
-          await caches.match("./Rmd.html") ||
+          await caches.match("./index.html") ||
           await caches.match("./")
         );
       }
@@ -67,7 +61,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Static assets: cache-first for quick loading, update cache from network.
   event.respondWith((async () => {
     const cached = await caches.match(request);
 
@@ -96,7 +89,6 @@ self.addEventListener("fetch", event => {
   })());
 });
 
-// Optional: page can ask the waiting worker to activate immediately.
 self.addEventListener("message", event => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
