@@ -2,7 +2,7 @@
  * Islamic Calendar PWA - Service Worker
  * নতুন আপডেট প্রকাশ করলে শুধু CACHE_VERSION পরিবর্তন করলেই পুরোনো cache মুছে নতুন cache তৈরি হবে।
  */
-const CACHE_VERSION = "bd-islamic-calendar-v1.0.0";
+const CACHE_VERSION = "bd-islamic-calendar-v1.0.1";
 const APP_CACHE = `${CACHE_VERSION}-app`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
